@@ -11,7 +11,7 @@ import {
 } from '@microsoft/sp-property-pane';
 import { BaseClientSideWebPart } from '@microsoft/sp-webpart-base';
 import { IReadonlyTheme } from '@microsoft/sp-component-base';
-import { SPHttpClient, SPHttpClientResponse } from '@microsoft/sp-http';
+import { SPHttpClient, SPHttpClientResponse, ISPHttpClientOptions } from '@microsoft/sp-http';
 
 import * as strings from 'ContentRollupWebPartStrings';
 import ContentRollup from './components/ContentRollup';
@@ -77,24 +77,29 @@ export default class ContentRollupWebPart extends BaseClientSideWebPart<IContent
       return;
     }
 
-    // A bound list is the reliable source (search/query returns HTTP 500 on tenants
-    // where the managed properties are not mapped). When listTitle is set we read the
-    // list directly; otherwise we fall back to a tenant search.
+    // A bound list is the most reliable, curated source. When listTitle is set we read
+    // the list directly; otherwise we fall back to a tenant-wide search query.
     if (this.properties.listTitle) {
       await this._loadFromList(top);
       this._loading = false;
       return;
     }
 
-    // No selectproperties or sortlist: an unmapped managed property (SiteTitle is not
-    // mapped on every tenant) makes the search query return HTTP 500. The default
-    // result set still includes Title, Path and Write, which is all we display.
+    // Keep the query minimal (no selectproperties/sortlist): the default result set
+    // already includes Title, Path and Write, which is all we display.
     const q = encodeURIComponent((this.properties.queryText || 'PromotedState:2').replace(/'/g, "''"));
     const url = `${this.context.pageContext.web.absoluteUrl}`
       + `/_api/search/query?querytext='${q}'&rowlimit=${top}`;
 
+    // The Search REST API does not support OData v4. SPHttpClient.configurations.v1
+    // sends "odata-version: 4.0" by default, which makes /_api/search/query return
+    // HTTP 500. Clear that header (and ask for nometadata) so the call succeeds.
+    const searchOpts: ISPHttpClientOptions = {
+      headers: { 'odata-version': '', 'accept': 'application/json;odata=nometadata' }
+    };
+
     try {
-      const res: SPHttpClientResponse = await this.context.spHttpClient.get(url, SPHttpClient.configurations.v1);
+      const res: SPHttpClientResponse = await this.context.spHttpClient.get(url, SPHttpClient.configurations.v1, searchOpts);
       if (!res.ok) {
         this._error = `Could not load news (HTTP ${res.status}).`;
         this._items = [];
