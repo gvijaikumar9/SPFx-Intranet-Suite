@@ -3,7 +3,7 @@
   "solution": {
     "name": "spfx-intranet-suite-client-side-solution",
     "id": "398d31e4-fd3b-49f2-b476-c396feab96f9",
-    "version": "1.0.0.0",
+    "version": "1.1.0.0",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,
@@ -30,7 +30,7 @@
         "title": "spfx-intranet-suite Feature",
         "description": "The feature that activates elements of the spfx-intranet-suite solution.",
         "id": "518d5200-da28-4f78-a6f2-008e2f1ef9b0",
-        "version": "1.0.0.0"
+        "version": "1.1.0.0"
       }
     ]
   },

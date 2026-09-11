@@ -193,6 +193,14 @@
           "manifest": "./src/extensions/feedback/FeedbackApplicationCustomizer.manifest.json"
         }
       ]
+    },
+    "list-dashboard-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/listDashboard/ListDashboardWebPart.js",
+          "manifest": "./src/webparts/listDashboard/ListDashboardWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},

@@ -30,6 +30,7 @@ SPFx lazy-loads each web part's bundle, so an unused web part costs a page nothi
 | **Content Rollup** | Recent news, read from a list you choose or rolled up from search. | News list or search |
 | **Org Chart** | Your manager, you, and your direct reports. | User profiles |
 | **Chart from a List** | A bar chart built from a list, grouped by a column. | Any list |
+| **List Dashboard** | Turn any list or library into a dashboard - stat, KPI tiles, bar, column, pie, donut, line, area, or table - with colourblind-safe palettes, status-vs-target colours and number formatting. | Any list |
 | **Celebrations** | Upcoming birthdays and work anniversaries. | Celebrations list |
 | **Tabs** | A tabbed container grouping a list's items into tabs. | Any list |
 | **Weather** | Current weather and a 3-day forecast for a location. | open-meteo API |
@@ -61,6 +62,10 @@ Enable them per site after the package is installed. Each is idempotent and them
 ## Screenshots
 
 A look at the web parts. Every one ships with sample data on by default, so these render before you wire up any list.
+
+**List Dashboard** - one web part with nine views (stat, KPI tiles, bar, column, pie, donut, line, area, table), placed several times to compose a full dashboard from a single list:
+
+![List Dashboard](docs/screenshots/list-dashboard.png)
 
 | | | |
 | --- | --- | --- |
