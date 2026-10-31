@@ -1,6 +1,6 @@
 define([], function() {
   return {
-    "PropertyPaneDescription": "Shows your manager, you, and your direct reports from your profile. Uses the user profile service, no admin consent needed.",
+    "PropertyPaneDescription": "An interactive reporting line from your user profile. Click a person to drill through the org, start from anyone, and email or Teams-chat each person. Uses the user profile service, no admin consent needed.",
     "AppearanceGroupName": "Appearance",
     "DataGroupName": "Data source",
     "TitleFieldLabel": "Heading",

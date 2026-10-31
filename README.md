@@ -28,7 +28,7 @@ SPFx lazy-loads each web part's bundle, so an unused web part costs a page nothi
 | **Poll** | A one-question poll with live result bars. | PollVotes list |
 | **People Directory** | Search your organisation for a colleague. | People search |
 | **Content Rollup** | Recent news, read from a list you choose or rolled up from search. | News list or search |
-| **Org Chart** | Your manager, you, and your direct reports. | User profiles |
+| **Org Chart** | An interactive reporting line: drill through the org, start from anyone (people picker), expand reports inline, open a full-screen explorer (search, zoom, print), and email or Teams-chat each person. Optional live Teams presence. | User profiles (+ optional Graph) |
 | **Chart from a List** | A bar chart built from a list, grouped by a column. | Any list |
 | **List Dashboard** | Turn any list or library into a dashboard - stat, KPI tiles, bar, column, pie, donut, line, area, or table - with colourblind-safe palettes, status-vs-target colours and number formatting. | Any list |
 | **Celebrations** | Upcoming birthdays and work anniversaries. | Celebrations list |
@@ -39,7 +39,11 @@ SPFx lazy-loads each web part's bundle, so an unused web part costs a page nothi
 Every web part ships with sample data on by default, so it renders the moment you
 drop it on a page. Point it at a list, or turn on live data, when you are ready.
 People Directory and Org Chart use the site's own search and user profile services,
-so they need no extra admin consent.
+so they need no extra admin consent by default. The Org Chart has one optional
+feature - live Teams presence dots - that uses Microsoft Graph. Turning it on
+requires a one-time approval of two Graph permissions (`Presence.Read.All` and
+`User.ReadBasic.All`) in the SharePoint admin center under Advanced, API access.
+Leave that toggle off and the suite needs no consent at all.
 
 ## Site-wide extensions
 
@@ -66,6 +70,12 @@ A look at the web parts. Every one ships with sample data on by default, so thes
 **List Dashboard** - one web part with nine views (stat, KPI tiles, bar, column, pie, donut, line, area, table), placed several times to compose a full dashboard from a single list:
 
 ![List Dashboard](docs/screenshots/list-dashboard.png)
+
+**Org Chart** - an interactive reporting line from the user profile service (no admin consent). Click a person to drill through the org, start from anyone with a people picker, expand reports inline, email or Teams-chat each person, open a full-screen explorer (search, zoom, print), and optionally show live Teams presence. Pick a vertical Teams-style list or a horizontal tree:
+
+| Tree view | Teams-style list |
+| --- | --- |
+| ![Org Chart tree view](docs/screenshots/org-chart-tree.png) | ![Org Chart Teams-style list](docs/screenshots/org-chart-teams.png) |
 
 | | | |
 | --- | --- | --- |
